@@ -42,3 +42,15 @@ Los archivos [modelo.keras](resultados/modelo.keras) y [clases.json](resultados/
 ```sh
 python scripts/exportar_modelo.py eva3/resultados/modelo.keras docs/modelo/bestiario.onnx
 ```
+
+
+## Preparar el corpus desde la EVA 2
+
+La preparación documenta el paso de las etiquetas de la EVA 2 al manifiesto de entrenamiento de la EVA 3. Requiere Python 3.12, NumPy, Pillow y scikit-learn. Los insumos académicos originales se conservan fuera del repositorio.
+
+~~~sh
+python scripts/preparar_eva3.py DATASET_LIMPIO_EVA2 MANIFIESTO_DE_FUENTES COPIA_EVA3_V3/datos
+python scripts/ampliar_eva3_v4.py COPIA_EVA3_V3 CARPETA_CANDIDATAS ETIQUETADOR_ESCRITORIO MANIFIESTO_DE_FUENTES
+~~~
+
+El primer script agrupa familias visuales y escribe las particiones. El segundo requiere una copia de trabajo con datos V3 y las fichas y la selección de candidatas. Lee el código de escritorio del [etiquetador](https://github.com/guacho175/etiquetador-mitologico) para registrar las decisiones. Escribe sobre la copia de trabajo y agrega las candidatas aceptadas a entrenamiento. El ZIP académico contiene el corpus final usado en el notebook.
