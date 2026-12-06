@@ -1,14 +1,16 @@
-# EVA 3 · Entrenamiento y clasificador de escritorio
+# EVA 3 · Entrenamiento y clasificación
 
-El clasificador propone una categoría para ilustraciones de un banco didáctico. El modelo MobileNetV2 obtuvo 61 aciertos sobre 76 imágenes reservadas y F1 macro de 0,797 en la evaluación académica.
+Esta etapa transforma las etiquetas de la [EVA 2](../eva2/) en un modelo de clasificación de seis criaturas. El [notebook](software/entrenamiento_cnn.ipynb) prepara el corpus por familias visuales, entrena la cabeza de MobileNetV2 y aplica ajuste fino. El modelo final obtuvo 61 aciertos sobre 76 ejemplos reservados y F1 macro de 0,797.
 
-## Abrir la interfaz original
+Los archivos [modelo.keras](resultados/modelo.keras) y [clases.json](resultados/clases.json) forman el contrato con la [EVA 4](../eva4/). La aplicación consume esos pesos y usa el orden del JSON para interpretar la salida de la red.
 
-En Windows con Python 3.12 de 64 bits, ejecuta `Abrir_Evaluacion.cmd`. La primera ejecución instala las dependencias. La ventana `software/demostracion.pyw` carga el modelo de `resultados/`. Puedes probar el centauro sintético incluido o abrir otra imagen. También puedes usar la [demo web](https://guacho175.github.io/machine-learning-evaluaciones/).
+## Ejecutar la interfaz de escritorio
+
+En Windows con Python 3.12 de 64 bits, abre `Abrir_Evaluacion.cmd`. La primera ejecución instala las dependencias de `software/requirements.txt`. La ventana carga el modelo de `resultados/`. Usa el centauro sintético incluido o elige otra imagen. También puedes usar la [demo web](https://guacho175.github.io/machine-learning-evaluaciones/).
 
 ## Entrenamiento y exportación
 
-El [notebook](software/entrenamiento_cnn.ipynb) documenta la separación de familias visuales, el entrenamiento y el ajuste fino. Para repetir el entrenamiento se necesita el corpus académico original bajo `dataset/`, con su manifiesto y particiones. Para inferencia basta el modelo incluido.
+Para repetir el entrenamiento abre `software/entrenamiento_cnn.ipynb` con Jupyter y proporciona el corpus académico bajo `dataset/`, con su manifiesto, imágenes y particiones. Para inferencia basta el modelo incluido. El [documento de arquitectura](../docs/arquitectura.md) describe el manifiesto y la separación de datos.
 
 La exportación se probó con TensorFlow 2.21.0, Keras 3.15.1, tf2onnx 1.17.0 y ONNX 1.23.2. Con esas dependencias instaladas en Python 3.12, ejecuta desde la raíz del repositorio:
 

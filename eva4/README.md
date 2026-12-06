@@ -1,21 +1,23 @@
-# EVA 4 · Bestiario mitológico
+# EVA 4 · Integración y despliegue
 
-La aplicación Streamlit usa la red entrenada en la EVA 3. Permite seleccionar JPG, PNG o WebP, revisar los seis puntajes y descargar un JSON de evidencia. La [versión pública](https://guacho175.github.io/machine-learning-evaluaciones/) usa el mismo modelo exportado a ONNX y ejecuta la inferencia en el navegador.
+Esta etapa convierte el modelo de la [EVA 3](../eva3/) en una aplicación para consultar ilustraciones nuevas. La interfaz permite abrir una imagen, revisar los seis puntajes y descargar evidencia. La [demo pública](https://guacho175.github.io/machine-learning-evaluaciones/) ejecuta ONNX en el navegador. La variante local en `software/` usa Streamlit y Keras.
 
 ## Ejecutar Streamlit localmente
 
-Desde la raíz del repositorio, con Python 3.12 de 64 bits:
+Desde la raíz del repositorio con Python 3.12 de 64 bits:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r eva4/requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run eva4/app.py
+.\.venv\Scripts\python.exe -m pip install -r eva4/software/requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run eva4/software/app.py
 ```
 
-Abre [localhost:8501](http://localhost:8501/). Para repetir una inferencia directamente en Python:
+Abre [localhost:8501](http://localhost:8501/).
+
+## Reproducir una inferencia
 
 ```powershell
-.\.venv\Scripts\python.exe eva4/demostrar_modelo.py docs/ejemplos/dragon.jpg
+.\.venv\Scripts\python.exe eva4/software/demostrar_modelo.py docs/ejemplos/dragon.jpg
 ```
 
-La aplicación local lee `eva3/resultados/modelo.keras` y el orden de clases guardado junto al modelo. El JSON local identifica el archivo Keras. El JSON web identifica la exportación ONNX. Sus huellas de modelo son distintas porque son formatos diferentes.
+La aplicación local lee el [modelo Keras y el orden de clases](../eva3/resultados/). El JSON de la demo pública identifica el archivo ONNX. La [guía de arquitectura](../docs/arquitectura.md) explica cómo comparar las evidencias y qué se verificó antes de publicar.

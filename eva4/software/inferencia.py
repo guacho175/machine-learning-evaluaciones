@@ -9,6 +9,7 @@ from time import perf_counter
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+CARPETA_MODELO = Path(__file__).resolve().parents[2] / "eva3" / "resultados"
 CLASES = ("centauro", "dragon", "grifo", "medusa", "minotauro", "sirena")
 NOMBRES = {
     "centauro": "Centauro",

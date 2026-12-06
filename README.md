@@ -1,37 +1,51 @@
 # Bestiario mitológico · Evaluaciones 2, 3 y 4
 
-Proyecto académico de Christian Galíndez que sigue el proceso completo de clasificación de criaturas mitológicas. En la EVA 2 se preparó el dataset, en la EVA 3 se entrenó el clasificador y en la EVA 4 se integró el modelo en una aplicación web.
+Proyecto de Machine Learning de **Christian Galíndez**. El objetivo es apoyar el etiquetado de ilustraciones para un banco didáctico. El sistema recibe una imagen y sugiere una de seis categorías para que una persona pueda revisar la decisión.
 
-**[Abrir la demo pública de Bestiario mitológico](https://guacho175.github.io/machine-learning-evaluaciones/)**
+**[Probar el clasificador](https://guacho175.github.io/machine-learning-evaluaciones/)** · **[Consultar la arquitectura, los contratos y las validaciones](docs/arquitectura.md)**
 
-| Evaluación | Qué contiene | Cómo usarla |
+## Flujo del proyecto
+
+```mermaid
+flowchart LR
+    A["EVA 2 · Etiquetado y revisión"] -->|Imágenes aceptadas y etiquetas| B["EVA 3 · Preparación, entrenamiento y evaluación"]
+    B -->|Pesos Keras y orden de clases| C["EVA 4 · Inferencia con Streamlit"]
+    B -->|Exportación ONNX| D["EVA 4 · Inferencia en el navegador"]
+    C --> E["Sugerencia, puntajes y evidencia JSON"]
+    D --> E
+```
+
+| Evaluación | Trabajo realizado | Entregable |
 | --- | --- | --- |
-| [EVA 2](https://github.com/guacho175/etiquetador-mitologico) | Etiquetador manual de imágenes con revisión, descarte y exportación a un dataset limpio | [Demo web](https://etiquetador.galindezdev.lat/) o Python y Tkinter |
-| [EVA 3](eva3/) | Notebook de entrenamiento de MobileNetV2, pesos Keras y ventana de clasificación | Python y Tkinter |
-| [EVA 4](eva4/) | Aplicación original en Streamlit y versión estática del clasificador de seis criaturas | Navegador o Streamlit local |
+| [EVA 2 · Preparación de datos](eva2/) | Revisar, etiquetar o descartar imágenes y exportar las aceptadas | Dataset limpio con CSV de etiquetas. [Software](https://github.com/guacho175/etiquetador-mitologico) · [Demo del etiquetador](https://etiquetador.galindezdev.lat/) |
+| [EVA 3 · Entrenamiento](eva3/) | Preparar el corpus, separar familias visuales y entrenar MobileNetV2 | Notebook, modelo Keras, orden de clases y clasificador de escritorio |
+| [EVA 4 · Integración](eva4/) | Preparar imágenes nuevas, ejecutar el modelo y registrar la predicción | Aplicación Streamlit y demo web estática con evidencia descargable |
 
-## Demo web
+## Estructura del repositorio
 
-El sitio usa los pesos de la EVA 3 exportados a ONNX, con entrada RGB de 96 × 96 y seis salidas. ONNX Runtime Web calcula los puntajes mediante WebAssembly. La página, el modelo y el runtime se sirven como archivos estáticos. La ilustración elegida se procesa en el dispositivo y la web permite descargar un JSON con los puntajes y las huellas SHA-256.
+```text
+eva2/                  Integración y enlaces al etiquetador oficial
+eva3/software/         Notebook, interfaz de escritorio y dependencias
+eva3/resultados/       Modelo Keras y orden de clases
+eva4/software/         Aplicación Streamlit, inferencia y dependencias
+scripts/               Exportación del modelo Keras a ONNX
+docs/                  Documentación técnica y sitio público de GitHub Pages
+```
 
-La demo está pensada para imágenes de centauros, dragones occidentales alados, grifos, Medusa, minotauros y sirenas de cola de pez. Siempre elige entre esas clases. El navegador y Pillow pueden decodificar o componer ciertas imágenes de manera diferente, por lo que los puntajes pueden variar entre la web y Streamlit.
+## Resultados y alcance
 
-Para abrir el sitio en local desde la raíz del repositorio:
+- **EVA 3.** El modelo acertó 61 de 76 imágenes reservadas, con 80,26 % de exactitud y F1 macro de 0,797.
+- **EVA 4.** La aplicación original acertó 10 de 12 imágenes nuevas del lote académico, en gran parte sintético. En la migración a la web, Keras y ONNX coincidieron en la clase principal de las 12 imágenes cuando ambos recibieron los mismos tensores.
+- **Uso previsto.** El modelo siempre elige entre centauro, dragón occidental alado, grifo, Medusa, minotauro y sirena de cola de pez. El puntaje acompaña la revisión humana de los casos ambiguos o fuera de esas categorías.
+
+## Ejecutar la demo en local
+
+Desde la raíz del repositorio:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Visita [localhost:8000](http://127.0.0.1:8000/). La primera clasificación descarga el modelo y el runtime.
+Abre [localhost:8000](http://127.0.0.1:8000/). La primera inferencia descarga el modelo y ONNX Runtime Web. La imagen elegida se queda en el dispositivo. La [guía de arquitectura](docs/arquitectura.md) describe cómo reproducir una inferencia y publicar el sitio.
 
-## Alojamiento
-
-- **GitHub Pages** sirve la carpeta `docs/` de la rama `main` con GitHub Free para repositorios públicos. La aplicación sigue disponible con la VM apagada. [Límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
-- **Cloudflare Pages** puede servir `docs/` sin comando de compilación. Ofrece solicitudes estáticas gratuitas y un límite de 25 MiB por archivo. [Límites](https://developers.cloudflare.com/pages/platform/limits/) · [Solicitudes estáticas](https://developers.cloudflare.com/pages/functions/routing/)
-- **Vercel Hobby** también permite servir `docs/` como sitio estático. Está destinado a proyectos personales y no comerciales, con cuotas de uso. [Plan Hobby](https://vercel.com/docs/plans/hobby)
-
-## Datos y dependencias
-
-Se incluyen el código, los pesos y dos ilustraciones sintéticas originales usadas para la demostración. El notebook de entrenamiento se publica sin salidas de ejecución ni imágenes incrustadas. Los datasets, las actas y los informes de entrega se conservan por separado. El corpus base de EVA 3 contiene registros sin licencia identificada. Los pesos de EVA 3 parten de MobileNetV2 con pesos ImageNet de Keras.
-
-La demo distribuye ONNX Runtime Web 1.31.1 con su [licencia MIT](docs/runtime/LICENSE) y [avisos de terceros](docs/runtime/ThirdPartyNotices.txt). Las ilustraciones sintéticas incluidas pertenecen al lote de pruebas B de la EVA 4.
+Los datasets e informes académicos quedan fuera del repositorio público. Se incluyen los pesos, el código y dos ilustraciones sintéticas del lote B de la EVA 4. ONNX Runtime Web 1.31.1 conserva su [licencia MIT](docs/runtime/LICENSE) y sus [avisos de terceros](docs/runtime/ThirdPartyNotices.txt).

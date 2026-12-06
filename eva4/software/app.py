@@ -2,16 +2,14 @@
 import json
 import logging
 from hashlib import sha256
-from pathlib import Path
 
 import streamlit as st
 
 from inferencia import (
+    CARPETA_MODELO,
     CLASES, NOMBRES, EntradaInvalida, ModeloInvalido, abrir_imagen, cargar_modelo,
     clasificar, evidencia_inferencia, huella_archivo,
 )
-
-RAIZ = Path(__file__).resolve().parent.parent / "eva3" / "resultados"
 
 st.set_page_config(page_title="Bestiario | Clasificador", page_icon="🐉", layout="centered")
 st.markdown(
@@ -35,8 +33,8 @@ st.markdown(
 
 @st.cache_resource(show_spinner=False)
 def modelo_en_memoria():
-    modelo, clases = cargar_modelo(RAIZ)
-    return modelo, clases, huella_archivo(RAIZ / 'modelo.keras')
+    modelo, clases = cargar_modelo(CARPETA_MODELO)
+    return modelo, clases, huella_archivo(CARPETA_MODELO / 'modelo.keras')
 
 
 st.markdown('<p class="catalogo">Banco de recursos didácticos</p>', unsafe_allow_html=True)

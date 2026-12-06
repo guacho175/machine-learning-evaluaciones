@@ -15,6 +15,15 @@
       <h1>Bestiario <em>mitológico</em></h1>
       <p class="introduccion">Clasifica una ilustración con el modelo entrenado en la EVA 3. La predicción se calcula en tu navegador y la imagen se queda en tu dispositivo.</p>
     </header>
+    <section class="evaluaciones" aria-labelledby="flujo">
+      <h2 id="flujo">Del etiquetado a la aplicación</h2>
+      <ol start="2">
+        <li><strong>Etiquetado.</strong> Revisar imágenes y exportar un dataset limpio. <a href="https://etiquetador.galindezdev.lat/">Probar el etiquetador</a></li>
+        <li><strong>Entrenamiento.</strong> Preparar los datos y entrenar MobileNetV2. <a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva3">Ver notebook y modelo</a></li>
+        <li><strong>Integración.</strong> Clasificar ilustraciones nuevas y generar evidencia. <a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva4">Ver implementación</a></li>
+      </ol>
+      <p><a href="https://github.com/guacho175/machine-learning-evaluaciones/blob/main/docs/arquitectura.md">Arquitectura, contratos y resultados</a></p>
+    </section>
     <section class="mesa" aria-label="Clasificador de ilustraciones">
       <div class="entrada">
         <h2>Ilustración</h2>
@@ -37,14 +46,6 @@
           <button type="button" id="descargar">Descargar evidencia JSON</button>
         </div>
       </div>
-    </section>
-    <section class="evaluaciones">
-      <h2>Del etiquetado a la aplicación</h2>
-      <ol start="2">
-        <li>Etiquetado de imágenes · <a href="https://etiquetador.galindezdev.lat/">Abrir demo</a> · <a href="https://github.com/guacho175/etiquetador-mitologico">Ver código</a></li>
-        <li><a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva3">Entrenamiento y clasificador de escritorio</a></li>
-        <li><a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva4">Aplicación Streamlit y demo estática</a></li>
-      </ol>
     </section>
   </main>
 </body>

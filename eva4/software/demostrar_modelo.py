@@ -4,11 +4,10 @@ import json
 from pathlib import Path
 
 from inferencia import (
+    CARPETA_MODELO,
     EntradaInvalida, ModeloInvalido, abrir_imagen, cargar_modelo, clasificar,
     evidencia_inferencia, huella_archivo,
 )
-
-RAIZ = Path(__file__).resolve().parent.parent / "eva3" / "resultados"
 
 
 def main():
@@ -17,10 +16,10 @@ def main():
     args = parser.parse_args()
     try:
         imagen = abrir_imagen(args.imagen)
-        modelo, clases = cargar_modelo(RAIZ)
+        modelo, clases = cargar_modelo(CARPETA_MODELO)
         puntajes, tiempo = clasificar(modelo, clases, imagen)
         evidencia = evidencia_inferencia(
-            huella_archivo(RAIZ / "modelo.keras"), huella_archivo(args.imagen), puntajes, tiempo
+            huella_archivo(CARPETA_MODELO / "modelo.keras"), huella_archivo(args.imagen), puntajes, tiempo
         )
     except (EntradaInvalida, ModeloInvalido, OSError) as error:
         parser.exit(1, f"No se pudo reproducir la inferencia. {error}\n")
