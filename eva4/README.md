@@ -21,3 +21,13 @@ Abre [localhost:8501](http://localhost:8501/).
 ```
 
 La aplicación local lee el [modelo Keras y el orden de clases](../eva3/resultados/). El JSON de la demo pública identifica el archivo ONNX. La [guía de arquitectura](../docs/arquitectura.md) explica cómo comparar las evidencias y qué se verificó antes de publicar.
+
+
+## Repetir las pruebas y el benchmark de la entrega
+
+Los scripts usan los pesos versionados y leen el manifiesto y las imágenes del ZIP académico de la EVA 4. Extrae el ZIP y usa una carpeta de salida aparte para preservar los resultados de la entrega.
+
+~~~powershell
+.\.venv\Scripts\python.exe eva4/software/probar_modelo.py --entrega RUTA_A_Galindez_U4 --salida RUTA_DE_RESULTADOS
+.\.venv\Scripts\python.exe eva4/software/medir_modelo.py --entrega RUTA_A_Galindez_U4 --salida RUTA_DE_RESULTADOS
+~~~
