@@ -1,12 +1,11 @@
-# Evaluaciones de Machine Learning
+# Bestiario mitológico · Evaluaciones 2, 3 y 4
 
-Portafolio académico de Christian Galíndez. Reúne cuatro evaluaciones con código ejecutable, desde el entrenamiento de redes neuronales hasta una aplicación que usa el modelo en el navegador.
+Proyecto académico de Christian Galíndez que sigue el proceso completo de clasificación de criaturas mitológicas. En la EVA 2 se preparó el dataset, en la EVA 3 se entrenó el clasificador y en la EVA 4 se integró el modelo en una aplicación web.
 
 **[Abrir la demo pública de Bestiario mitológico](https://guacho175.github.io/machine-learning-evaluaciones/)**
 
 | Evaluación | Qué contiene | Cómo usarla |
 | --- | --- | --- |
-| [EVA 1](eva1/) | Notebook de clasificación de personajes de Los Simpson y comparación de dos redes densas | Google Colab |
 | [EVA 2](https://github.com/guacho175/etiquetador-mitologico) | Etiquetador manual de imágenes con revisión, descarte y exportación a un dataset limpio | [Demo web](https://etiquetador.galindezdev.lat/) o Python y Tkinter |
 | [EVA 3](eva3/) | Notebook de entrenamiento de MobileNetV2, pesos Keras y ventana de clasificación | Python y Tkinter |
 | [EVA 4](eva4/) | Aplicación original en Streamlit y versión estática del clasificador de seis criaturas | Navegador o Streamlit local |
@@ -33,6 +32,6 @@ Visita [localhost:8000](http://127.0.0.1:8000/). La primera clasificación desca
 
 ## Datos y dependencias
 
-Se incluyen el código, los pesos y dos ilustraciones sintéticas originales usadas para la demostración. Los notebooks se publican sin celdas ejecutadas ni imágenes incrustadas. Los datasets, las actas y los informes de entrega se conservan por separado. El corpus base de EVA 3 contiene registros sin licencia identificada. Los pesos de EVA 3 parten de MobileNetV2 con pesos ImageNet de Keras.
+Se incluyen el código, los pesos y dos ilustraciones sintéticas originales usadas para la demostración. El notebook de entrenamiento se publica sin salidas de ejecución ni imágenes incrustadas. Los datasets, las actas y los informes de entrega se conservan por separado. El corpus base de EVA 3 contiene registros sin licencia identificada. Los pesos de EVA 3 parten de MobileNetV2 con pesos ImageNet de Keras.
 
 La demo distribuye ONNX Runtime Web 1.31.1 con su [licencia MIT](docs/runtime/LICENSE) y [avisos de terceros](docs/runtime/ThirdPartyNotices.txt). Las ilustraciones sintéticas incluidas pertenecen al lote de pruebas B de la EVA 4.

@@ -4,4 +4,4 @@ El etiquetador permite revisar ilustraciones, asignar una de seis clases, justif
 
 - [Abrir la demo web](https://etiquetador.galindezdev.lat/)
 - [Código fuente e instrucciones](https://github.com/guacho175/etiquetador-mitologico)
-- [Volver al portafolio de Machine Learning](../)
+- [Volver al proyecto Bestiario mitológico](../)
