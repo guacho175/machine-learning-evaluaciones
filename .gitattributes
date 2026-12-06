@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+*.keras binary
+*.onnx binary
+*.wasm binary
+*.jpg binary
+docs/runtime/** -whitespace
