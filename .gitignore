@@ -6,3 +6,5 @@ __pycache__/
 /eva2/descartadas/
 /eva2/imagenes_para_etiquetar/
 /eva3/dataset/
+.wrangler/
+.project-auth

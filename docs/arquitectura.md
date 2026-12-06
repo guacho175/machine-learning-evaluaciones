@@ -44,3 +44,9 @@ Para repetir la prueba del dragón, abre la [demo pública](https://guacho175.gi
 GitHub Pages publica `docs/` desde la rama `main`. El navegador descarga la página, la exportación ONNX y el runtime WebAssembly desde el mismo origen y ejecuta el modelo localmente. La versión pública funciona sin la máquina virtual que alojó el prototipo Streamlit.
 
 Para alojar los mismos archivos en Cloudflare Pages, selecciona `docs/` como directorio de salida y deja vacío el comando de compilación. El tamaño máximo permitido por archivo es de 25 MiB. En Vercel, `docs/` también puede publicarse como sitio estático en el plan Hobby para uso personal y no comercial. [Límites de Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/) · [Vercel Hobby](https://vercel.com/docs/plans/hobby)
+
+## Publicación alternativa en Cloudflare
+
+El sitio es estático y ejecuta el modelo con WebAssembly en el navegador. Streamlit fue el prototipo desplegado en Google Compute Engine. La app original también se puede ejecutar en local. Las versiones estáticas funcionan con la máquina virtual apagada.
+
+El archivo `wrangler.jsonc` prepara la publicación en Cloudflare Workers Static Assets. Con el perfil de Cloudflare del proyecto autenticado, verifica la configuración con `npx wrangler deploy --dry-run --profile cuenta2`. El dominio principal se conserva en GitHub Pages hasta verificar el nuevo alojamiento.

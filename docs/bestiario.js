@@ -15,6 +15,7 @@ const resultados = document.querySelector("#resultados");
 const vista = document.querySelector("#vista");
 const sinImagen = document.querySelector("#sin-imagen");
 const lista = document.querySelector("#puntajes");
+const categorias = document.querySelector("#clases");
 const panel = document.querySelector(".salida");
 let sesion;
 let urlVista;
@@ -116,6 +117,7 @@ function mostrar(puntajes) {
     fila.append(clase, valor, barra);
     return fila;
   }));
+  categorias.hidden = true;
   resultados.hidden = false;
 }
 
@@ -123,6 +125,7 @@ async function analizar(obtenerImagen) {
   ejemplo.disabled = archivo.disabled = true;
   panel.setAttribute("aria-busy", "true");
   resultados.hidden = vista.hidden = true;
+  categorias.hidden = false;
   sinImagen.hidden = false;
   if (urlVista) URL.revokeObjectURL(urlVista);
   estado.textContent = "Preparando la imagen…";

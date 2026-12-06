@@ -3,50 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Etiquetado, entrenamiento y aplicación del clasificador mitológico de las evaluaciones 2, 3 y 4.">
-  <title>Bestiario mitológico · Machine Learning</title>
+  <meta name="description" content="Clasifica criaturas mitológicas con MobileNetV2. Demo de la Evaluación 4 de Machine Learning.">
+  <title>Clasificador de criaturas · Bestiario mitológico</title>
+  <link rel="stylesheet" href="./proyecto.css">
   <link rel="stylesheet" href="./estilos.css">
   <script type="module" src="./bestiario.js"></script>
 </head>
 <body>
+  <header class="proyecto-cabecera">
+    <div class="proyecto-interior">
+      <a class="proyecto-marca" href="./"><span aria-hidden="true">✦</span> Bestiario mitológico</a>
+      <nav class="proyecto-nav" aria-label="Evaluaciones del proyecto">
+        <a href="https://etiquetador.galindezdev.lat/"><span>EVA 2</span> Etiquetado</a>
+        <a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva3"><span>EVA 3</span> Entrenamiento</a>
+        <a href="./" aria-current="page"><span>EVA 4</span> Clasificador</a>
+      </nav>
+    </div>
+  </header>
   <main>
-    <header>
-      <p class="serie">Machine Learning · Evaluaciones 2, 3 y 4</p>
-      <h1>Bestiario <em>mitológico</em></h1>
-      <p class="introduccion">Clasifica una ilustración con el modelo entrenado en la EVA 3. La predicción se calcula en tu navegador y la imagen se queda en tu dispositivo.</p>
-    </header>
-    <section class="evaluaciones" aria-labelledby="flujo">
-      <h2 id="flujo">Del etiquetado a la aplicación</h2>
-      <ol start="2">
-        <li><strong>Etiquetado.</strong> Revisar imágenes y exportar un dataset limpio. <a href="https://etiquetador.galindezdev.lat/">Probar el etiquetador</a></li>
-        <li><strong>Entrenamiento.</strong> Preparar los datos y entrenar MobileNetV2. <a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva3">Ver notebook y modelo</a></li>
-        <li><strong>Integración.</strong> Clasificar ilustraciones nuevas y generar evidencia. <a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva4">Ver implementación</a></li>
-      </ol>
-      <p><a href="https://github.com/guacho175/machine-learning-evaluaciones/blob/main/docs/arquitectura.md">Arquitectura, contratos y resultados</a></p>
+    <section class="portada" aria-labelledby="titulo">
+      <div class="portada-texto">
+        <p class="serie">Evaluación 4 · Inferencia en el navegador</p>
+        <h1 id="titulo">Clasificador<br>de criaturas</h1>
+        <p class="introduccion">Usa el modelo entrenado en la EVA 3 para clasificar ilustraciones del bestiario. Tu imagen se procesa en este dispositivo.</p>
+        <a class="enlace-claro" href="#clasificar">Ir al clasificador <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="portada-ilustracion">
+        <img src="./ejemplos/dragon.jpg" width="506" height="468" alt="Acuarela de un dragón occidental alado sobre un paisaje montañoso">
+        <figcaption>Ilustración de prueba · Dragón occidental alado</figcaption>
+      </figure>
     </section>
-    <section class="mesa" aria-label="Clasificador de ilustraciones">
+
+    <section id="clasificar" class="mesa" aria-label="Clasificador de ilustraciones">
       <div class="entrada">
         <h2>Ilustración</h2>
-        <figure>
-          <img id="vista" alt="Vista previa de la ilustración elegida" hidden>
-          <span id="sin-imagen">Selecciona una imagen para empezar</span>
+        <figure class="visor">
+          <img id="vista" alt="Vista previa de la ilustración seleccionada" hidden>
+          <span id="sin-imagen">La imagen que elijas aparecerá aquí</span>
         </figure>
-        <label for="archivo">Elegir imagen</label>
-        <input id="archivo" type="file" accept=".jpg,.jpeg,.png,.webp">
-        <button type="button" id="ejemplo">Probar con un dragón</button>
+        <div class="acciones">
+          <label class="accion accion-archivo">
+            <input id="archivo" type="file" accept=".jpg,.jpeg,.png,.webp" aria-label="Elegir imagen">
+            <span>Elegir imagen</span>
+          </label>
+          <button class="accion secundaria" type="button" id="ejemplo">Probar con un dragón</button>
+        </div>
         <p class="nota">JPG, PNG o WebP · Hasta 20 MB y 24 megapíxeles</p>
       </div>
       <div class="salida" aria-busy="false">
-        <h2>Clasificación</h2>
-        <p id="estado" role="status">Aquí verás los puntajes de las seis clases.</p>
+        <div class="titulo-salida">
+          <h2>Predicción</h2>
+          <span>MobileNetV2</span>
+        </div>
+        <p id="estado" role="status">Elige una imagen para calcular el puntaje de cada categoría.</p>
+        <ul class="clases" id="clases" aria-label="Categorías del modelo">
+          <li>Centauro</li><li>Dragón occidental alado</li><li>Grifo</li><li>Medusa</li><li>Minotauro</li><li>Sirena de cola de pez</li>
+        </ul>
         <div id="resultados" hidden>
+          <p class="rotulo">Clase sugerida</p>
           <h3 id="clase"></h3>
-          <p id="ambiguo" class="nota" hidden>Resultado ambiguo. Revisa las dos primeras sugerencias.</p>
+          <p id="ambiguo" class="nota aviso" hidden>Resultado ambiguo. Revisa las dos primeras sugerencias.</p>
           <ul id="puntajes" aria-label="Puntajes del modelo"></ul>
-          <button type="button" id="descargar">Descargar evidencia JSON</button>
+          <button class="accion secundaria" type="button" id="descargar">Descargar evidencia JSON</button>
         </div>
       </div>
     </section>
+
+    <footer class="pie">
+      <a href="https://github.com/guacho175/machine-learning-evaluaciones/blob/main/docs/arquitectura.md">Arquitectura, datos y resultados ↗</a>
+      <a href="https://github.com/guacho175/machine-learning-evaluaciones/tree/main/eva4">Código de EVA 4 ↗</a>
+    </footer>
   </main>
 </body>
 </html>
