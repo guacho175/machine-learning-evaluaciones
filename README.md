@@ -48,4 +48,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Abre [localhost:8000](http://127.0.0.1:8000/). La primera inferencia descarga el modelo y ONNX Runtime Web. La imagen elegida se queda en el dispositivo. La [guía de arquitectura](docs/arquitectura.md) describe cómo reproducir una inferencia y publicar el sitio.
 
-Los datasets e informes académicos quedan fuera del repositorio público. Se incluyen los pesos, el código y dos ilustraciones sintéticas del lote B de la EVA 4. ONNX Runtime Web 1.31.1 conserva su [licencia MIT](docs/runtime/LICENSE) y sus [avisos de terceros](docs/runtime/ThirdPartyNotices.txt).
+Los datasets e informes académicos quedan fuera del repositorio público. Se incluyen los pesos, el código y seis ilustraciones sintéticas del lote B de la EVA 4, una por clase. Puedes seleccionarlas en la galería del clasificador o cargar una imagen propia. ONNX Runtime Web 1.31.1 conserva su [licencia MIT](docs/runtime/LICENSE) y sus [avisos de terceros](docs/runtime/ThirdPartyNotices.txt).

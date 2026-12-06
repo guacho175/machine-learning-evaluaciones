@@ -33,11 +33,11 @@ El contrato de inferencia es el siguiente:
 | Evaluación reservada de EVA 3 | 61 de 76 aciertos · 80,26 % de exactitud · F1 macro 0,797 |
 | Pruebas académicas de EVA 4 | 27 casos en total, sin fallas técnicas. En las 12 imágenes nuevas, 10 aciertos |
 | Paridad Keras–ONNX | 12 imágenes con la misma clase principal; diferencia absoluta máxima de 0,00000279 al entregar a ambos runtimes el mismo tensor RGB |
-| Prueba funcional pública | Clasificación del dragón incluido y descarga del JSON en el sitio estático |
+| Prueba funcional pública | Clasificación con la galería de ejemplos y descarga del JSON en el sitio estático |
 
 La paridad comprueba que se conservaron las salidas al exportar el modelo. Canvas y Pillow pueden decodificar o componer imágenes de forma diferente, sobre todo con transparencias. Por eso la inferencia completa desde el archivo puede dar puntajes ligeramente distintos. Los 12 casos de EVA 4 forman una muestra pequeña, en gran parte sintética.
 
-Para repetir la prueba del dragón, abre la [demo pública](https://clasificador.galindezdev.lat/), pulsa **Probar con un dragón** y descarga la evidencia. Luego ejecuta el comando de la [guía de EVA 4](../eva4/) sobre el mismo archivo. Compara la huella de imagen, la clase principal y los puntajes. La huella del modelo identifica el archivo que se ejecutó, por lo que cambia entre Keras y ONNX.
+Para repetir la prueba del dragón, abre la [demo pública](https://clasificador.galindezdev.lat/), pulsa **Probar Dragón** en la galería y descarga la evidencia. Luego ejecuta el comando de la [guía de EVA 4](../eva4/) sobre el mismo archivo. Compara la huella de imagen, la clase principal y los puntajes. La huella del modelo identifica el archivo que se ejecutó, por lo que cambia entre Keras y ONNX.
 
 ## Despliegue
 

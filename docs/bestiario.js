@@ -9,7 +9,8 @@ const clases = [
 ];
 const formato = new Intl.NumberFormat("es-CL", { style: "percent", maximumFractionDigits: 2 });
 const archivo = document.querySelector("#archivo");
-const ejemplo = document.querySelector("#ejemplo");
+const muestras = document.querySelectorAll(".muestra");
+const conversion = document.querySelector("#conversion");
 const estado = document.querySelector("#estado");
 const resultados = document.querySelector("#resultados");
 const vista = document.querySelector("#vista");
@@ -94,7 +95,10 @@ async function preparar(imagen) {
     for (let fila = 0; fila < alto; fila++) {
       rgb.set(muestra.subarray(fila * ancho * 3, (fila + 1) * ancho * 3), ((y + fila) * lado + x) * 3);
     }
-    return new Tensor("float32", rgb, [1, lado, lado, 3]);
+    return {
+      entrada: new Tensor("float32", rgb, [1, lado, lado, 3]),
+      dimensiones: [bitmap.width, bitmap.height],
+    };
   } finally {
     bitmap.close();
   }
@@ -121,8 +125,13 @@ function mostrar(puntajes) {
   resultados.hidden = false;
 }
 
-async function analizar(obtenerImagen) {
-  ejemplo.disabled = archivo.disabled = true;
+async function analizar(obtenerImagen, seleccion) {
+  archivo.disabled = true;
+  for (const muestra of muestras) {
+    muestra.disabled = true;
+    muestra.setAttribute("aria-pressed", String(muestra === seleccion));
+  }
+  conversion.hidden = true;
   panel.setAttribute("aria-busy", "true");
   resultados.hidden = vista.hidden = true;
   categorias.hidden = false;
@@ -131,7 +140,9 @@ async function analizar(obtenerImagen) {
   estado.textContent = "Preparando la imagen…";
   try {
     const imagen = await obtenerImagen();
-    const entrada = await preparar(imagen);
+    const { entrada, dimensiones } = await preparar(imagen);
+    conversion.textContent = dimensiones.join(" × ") + " → 96 × 96 px · RGB con relleno blanco";
+    conversion.hidden = false;
     urlVista = URL.createObjectURL(imagen);
     vista.src = urlVista;
     vista.hidden = false;
@@ -162,7 +173,9 @@ async function analizar(obtenerImagen) {
   } catch (error) {
     estado.textContent = error instanceof Error ? error.message : "No fue posible completar la predicción.";
   } finally {
-    ejemplo.disabled = archivo.disabled = false;
+    archivo.disabled = false;
+    archivo.value = "";
+    for (const muestra of muestras) muestra.disabled = false;
     panel.setAttribute("aria-busy", "false");
   }
 }
@@ -171,14 +184,17 @@ archivo.addEventListener("change", () => {
   const imagen = archivo.files[0];
   if (imagen) analizar(() => imagen);
 });
-ejemplo.addEventListener("click", () => {
-  archivo.value = "";
-  analizar(async () => {
-    const respuesta = await fetch("./ejemplos/dragon.jpg");
-    if (!respuesta.ok) throw new Error("El ejemplo no está disponible. Puedes elegir una imagen.");
-    return respuesta.blob();
+
+for (const muestra of muestras) {
+  muestra.addEventListener("click", () => {
+    analizar(async () => {
+      const respuesta = await fetch(muestra.dataset.imagen);
+      if (!respuesta.ok) throw new Error("No se pudo abrir el ejemplo. Prueba con otro.");
+      return respuesta.blob();
+    }, muestra);
   });
-});
+}
+
 document.querySelector("#descargar").addEventListener("click", () => {
   const enlace = document.createElement("a");
   const datos = new Blob([JSON.stringify(evidencia, null, 2)], { type: "application/json" });

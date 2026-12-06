@@ -35,6 +35,29 @@
     </section>
 
     <section id="clasificar" class="mesa" aria-label="Clasificador de ilustraciones">
+      <div class="ejemplos">
+        <h2>Prueba una criatura</h2>
+        <div class="galeria" role="group" aria-label="Ejemplos de criaturas">
+          <button class="muestra" type="button" data-imagen="./ejemplos/centauro.jpg" aria-label="Probar Centauro" aria-pressed="false">
+            <img src="./ejemplos/centauro.jpg" alt="" loading="lazy"><span>Centauro</span>
+          </button>
+          <button class="muestra" type="button" data-imagen="./ejemplos/dragon.jpg" aria-label="Probar Dragón" aria-pressed="false">
+            <img src="./ejemplos/dragon.jpg" alt="" loading="lazy"><span>Dragón</span>
+          </button>
+          <button class="muestra" type="button" data-imagen="./ejemplos/grifo.jpg" aria-label="Probar Grifo" aria-pressed="false">
+            <img src="./ejemplos/grifo.jpg" alt="" loading="lazy"><span>Grifo</span>
+          </button>
+          <button class="muestra" type="button" data-imagen="./ejemplos/medusa.jpg" aria-label="Probar Medusa" aria-pressed="false">
+            <img src="./ejemplos/medusa.jpg" alt="" loading="lazy"><span>Medusa</span>
+          </button>
+          <button class="muestra" type="button" data-imagen="./ejemplos/minotauro.jpg" aria-label="Probar Minotauro" aria-pressed="false">
+            <img src="./ejemplos/minotauro.jpg" alt="" loading="lazy"><span>Minotauro</span>
+          </button>
+          <button class="muestra" type="button" data-imagen="./ejemplos/sirena.jpg" aria-label="Probar Sirena" aria-pressed="false">
+            <img src="./ejemplos/sirena.jpg" alt="" loading="lazy"><span>Sirena</span>
+          </button>
+        </div>
+      </div>
       <div class="entrada">
         <h2>Ilustración</h2>
         <figure class="visor">
@@ -46,8 +69,8 @@
             <input id="archivo" type="file" accept=".jpg,.jpeg,.png,.webp" aria-label="Elegir imagen">
             <span>Elegir imagen</span>
           </label>
-          <button class="accion secundaria" type="button" id="ejemplo">Probar con un dragón</button>
         </div>
+        <p class="nota" id="conversion" hidden></p>
         <p class="nota">JPG, PNG o WebP · Hasta 20 MB y 24 megapíxeles</p>
       </div>
       <div class="salida" aria-busy="false">
@@ -55,7 +78,7 @@
           <h2>Predicción</h2>
           <span>MobileNetV2</span>
         </div>
-        <p id="estado" role="status">Elige una imagen para calcular el puntaje de cada categoría.</p>
+        <p id="estado" role="status">Prueba una criatura de la galería o elige tu propia imagen.</p>
         <ul class="clases" id="clases" aria-label="Categorías del modelo">
           <li>Centauro</li><li>Dragón occidental alado</li><li>Grifo</li><li>Medusa</li><li>Minotauro</li><li>Sirena de cola de pez</li>
         </ul>

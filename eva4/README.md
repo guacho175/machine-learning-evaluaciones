@@ -1,6 +1,6 @@
 # EVA 4 · Integración y despliegue
 
-Esta etapa convierte el modelo de la [EVA 3](../eva3/) en una aplicación para consultar ilustraciones nuevas. La interfaz permite abrir una imagen, revisar los seis puntajes y descargar evidencia. La [demo pública](https://clasificador.galindezdev.lat/) ejecuta ONNX en el navegador. La variante local en `software/` usa Streamlit y Keras.
+Esta etapa convierte el modelo de la [EVA 3](../eva3/) en una aplicación para consultar ilustraciones nuevas. La demo pública presenta seis ejemplos listos para probar, uno por clase. También admite una imagen propia en JPG, PNG o WebP. Muestra la conversión a RGB de 96 × 96 con relleno blanco, los seis puntajes y un JSON de evidencia. La [demo pública](https://clasificador.galindezdev.lat/) ejecuta ONNX en el navegador. La variante local en `software/` usa Streamlit y Keras.
 
 ## Ejecutar Streamlit localmente
 
