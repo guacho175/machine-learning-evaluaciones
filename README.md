@@ -7,7 +7,7 @@ Portafolio académico de Christian Galíndez. Reúne cuatro evaluaciones con có
 | Evaluación | Qué contiene | Cómo usarla |
 | --- | --- | --- |
 | [EVA 1](eva1/) | Notebook de clasificación de personajes de Los Simpson y comparación de dos redes densas | Google Colab |
-| [EVA 2](eva2/) | Etiquetador manual de imágenes con revisión, descarte y exportación a un dataset limpio | Python y Tkinter |
+| [EVA 2](https://github.com/guacho175/etiquetador-mitologico) | Etiquetador manual de imágenes con revisión, descarte y exportación a un dataset limpio | [Demo web](https://etiquetador.galindezdev.lat/) o Python y Tkinter |
 | [EVA 3](eva3/) | Notebook de entrenamiento de MobileNetV2, pesos Keras y ventana de clasificación | Python y Tkinter |
 | [EVA 4](eva4/) | Aplicación original en Streamlit y versión estática del clasificador de seis criaturas | Navegador o Streamlit local |
 
