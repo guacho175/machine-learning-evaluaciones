@@ -2,7 +2,7 @@
 
 Proyecto de Machine Learning de **Christian Galíndez**. El objetivo es apoyar el etiquetado de ilustraciones para un banco didáctico. El sistema recibe una imagen y sugiere una de seis categorías para que una persona pueda revisar la decisión.
 
-**[Probar el clasificador](https://guacho175.github.io/machine-learning-evaluaciones/)** · **[Consultar la arquitectura, los contratos y las validaciones](docs/arquitectura.md)**
+**[Probar el clasificador](https://clasificador.galindezdev.lat/)** · **[Consultar la arquitectura, los contratos y las validaciones](docs/arquitectura.md)**
 
 ## Flujo del proyecto
 

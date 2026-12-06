@@ -33,20 +33,16 @@ El contrato de inferencia es el siguiente:
 | Evaluación reservada de EVA 3 | 61 de 76 aciertos · 80,26 % de exactitud · F1 macro 0,797 |
 | Pruebas académicas de EVA 4 | 27 casos en total, sin fallas técnicas. En las 12 imágenes nuevas, 10 aciertos |
 | Paridad Keras–ONNX | 12 imágenes con la misma clase principal; diferencia absoluta máxima de 0,00000279 al entregar a ambos runtimes el mismo tensor RGB |
-| Prueba funcional pública | Clasificación del dragón incluido y descarga del JSON en GitHub Pages |
+| Prueba funcional pública | Clasificación del dragón incluido y descarga del JSON en el sitio estático |
 
 La paridad comprueba que se conservaron las salidas al exportar el modelo. Canvas y Pillow pueden decodificar o componer imágenes de forma diferente, sobre todo con transparencias. Por eso la inferencia completa desde el archivo puede dar puntajes ligeramente distintos. Los 12 casos de EVA 4 forman una muestra pequeña, en gran parte sintética.
 
-Para repetir la prueba del dragón, abre la [demo pública](https://guacho175.github.io/machine-learning-evaluaciones/), pulsa **Probar con un dragón** y descarga la evidencia. Luego ejecuta el comando de la [guía de EVA 4](../eva4/) sobre el mismo archivo. Compara la huella de imagen, la clase principal y los puntajes. La huella del modelo identifica el archivo que se ejecutó, por lo que cambia entre Keras y ONNX.
+Para repetir la prueba del dragón, abre la [demo pública](https://clasificador.galindezdev.lat/), pulsa **Probar con un dragón** y descarga la evidencia. Luego ejecuta el comando de la [guía de EVA 4](../eva4/) sobre el mismo archivo. Compara la huella de imagen, la clase principal y los puntajes. La huella del modelo identifica el archivo que se ejecutó, por lo que cambia entre Keras y ONNX.
 
 ## Despliegue
 
-GitHub Pages publica `docs/` desde la rama `main`. El navegador descarga la página, la exportación ONNX y el runtime WebAssembly desde el mismo origen y ejecuta el modelo localmente. La versión pública funciona sin la máquina virtual que alojó el prototipo Streamlit.
+Cloudflare Workers Static Assets sirve la carpeta `docs/` en el [clasificador público](https://clasificador.galindezdev.lat/). El navegador descarga la página, la exportación ONNX y el runtime WebAssembly desde el mismo origen y ejecuta el modelo localmente. Streamlit fue el prototipo desplegado en Google Compute Engine. La demo estática funciona con la máquina virtual apagada.
 
-Para alojar los mismos archivos en Cloudflare Pages, selecciona `docs/` como directorio de salida y deja vacío el comando de compilación. El tamaño máximo permitido por archivo es de 25 MiB. En Vercel, `docs/` también puede publicarse como sitio estático en el plan Hobby para uso personal y no comercial. [Límites de Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/) · [Vercel Hobby](https://vercel.com/docs/plans/hobby)
+`wrangler.jsonc` define el sitio estático. Con el perfil `cuenta2` autenticado, verifica con `npx wrangler deploy --dry-run --profile cuenta2` y publica con `npx wrangler deploy --profile cuenta2`. Las solicitudes a archivos estáticos de Cloudflare son gratuitas. [Facturación de Static Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
 
-## Publicación alternativa en Cloudflare
-
-El sitio es estático y ejecuta el modelo con WebAssembly en el navegador. Streamlit fue el prototipo desplegado en Google Compute Engine. La app original también se puede ejecutar en local. Las versiones estáticas funcionan con la máquina virtual apagada.
-
-El archivo `wrangler.jsonc` prepara la publicación en Cloudflare Workers Static Assets. Con el perfil de Cloudflare del proyecto autenticado, verifica la configuración con `npx wrangler deploy --dry-run --profile cuenta2`. El dominio principal se conserva en GitHub Pages hasta verificar el nuevo alojamiento.
+[GitHub Pages](https://guacho175.github.io/machine-learning-evaluaciones/) conserva una copia de respaldo. La cabecera del clasificador y la del etiquetador enlazan las etapas de etiquetado, entrenamiento y clasificación.

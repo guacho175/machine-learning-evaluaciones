@@ -6,7 +6,7 @@ Los archivos [modelo.keras](resultados/modelo.keras) y [clases.json](resultados/
 
 ## Ejecutar la interfaz de escritorio
 
-En Windows con Python 3.12 de 64 bits, abre `Abrir_Evaluacion.cmd`. La primera ejecución instala las dependencias de `software/requirements.txt`. La ventana carga el modelo de `resultados/`. Usa el centauro sintético incluido o elige otra imagen. También puedes usar la [demo web](https://guacho175.github.io/machine-learning-evaluaciones/).
+En Windows con Python 3.12 de 64 bits, abre `Abrir_Evaluacion.cmd`. La primera ejecución instala las dependencias de `software/requirements.txt`. La ventana carga el modelo de `resultados/`. Usa el centauro sintético incluido o elige otra imagen. También puedes usar la [demo web](https://clasificador.galindezdev.lat/).
 
 ## Entrenamiento y exportación
 
